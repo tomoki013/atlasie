@@ -134,6 +134,7 @@ export default function ArchiveApp() {
     mapUntil === null ? mapVisits : history.filter((v) => v.date <= mapUntil);
   const visibleMapStats =
     mapUntil === null ? stats : summarize(visibleMapVisits, places);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: switching demo mode resets the map timeline
   useEffect(() => {
     setMapUntil(null);
   }, [demo]);
@@ -206,6 +207,7 @@ export default function ArchiveApp() {
       );
   }, []);
   const isCloud = cloudVisits !== null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refetch map data whenever the cloud visit count changes
   useEffect(() => {
     if (!isCloud || demo || view !== "map") return;
     let cancelled = false;
@@ -1134,6 +1136,7 @@ export default function ArchiveApp() {
                     <div className="memory-thumbs">
                       {v.photos.slice(1).map((src, i) => (
                         <img
+                          // biome-ignore lint/suspicious/noArrayIndexKey: a visit's photo list is fixed while shown, and photos may repeat
                           key={`${v.id}-${i}`}
                           src={src}
                           alt={`旅の写真 ${i + 2}`}
@@ -1635,6 +1638,7 @@ function AddMemory({
           </button>
           <div className="upload-previews">
             {photos.map((src, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: the same photo can be added twice, so position is part of the key
               <div key={src.slice(-40) + i}>
                 <img src={src} alt={`追加する写真 ${i + 1}`} />
                 <button
