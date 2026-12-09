@@ -34,7 +34,11 @@ export function auth() {
 }
 export async function cloudClient() {
   const client = await auth();
-  return new ApiClient(base, () => client.getTokenSilently());
+  return new ApiClient(base, async () => {
+    const token = await client.getTokenSilently();
+    if (!token) throw new Error("Auth0 returned no access token");
+    return token;
+  });
 }
 export async function login(
   provider: "google-oauth2" | "apple",

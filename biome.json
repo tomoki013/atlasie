@@ -9,6 +9,7 @@
       "!!pnpm-lock.yaml",
       "!!apps/web/public/maplibre",
       "!!**/.wrangler",
+      "!!**/.cloudflare",
       "!!test-results",
       "!!playwright-report",
       "!!packages/api-client/src/schema.d.ts"
@@ -34,6 +35,11 @@
       "style": {
         "noDescendingSpecificity": "off"
       }
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
     }
   }
 }

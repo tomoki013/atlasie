@@ -11,7 +11,7 @@ pnpm run dev
 
 Web は http://localhost:3000。外部サービス未設定でも、サンプル閲覧とゲスト保存は動作します。ゲストデータはブラウザごとの IndexedDB に保存され、写真はJPEGに変換し最大辺1600pxに縮小します。カメラロールからはファイル選択で追加できます。HEICは未対応です。
 
-API は `pnpm --filter ./apps/api run dev`。`apps/api/wrangler.jsonc` はローカル用の未接続設定です。Hyperdrive のゼロIDはプレースホルダーなので、このままデプロイしないでください。
+API は `pnpm --filter ./apps/api run dev`。`apps/api/cloudflare.config.ts`（cf CLI）はローカル用の未接続設定です。Hyperdrive のゼロIDはプレースホルダーなので、このままデプロイしないでください。
 
 ## データベース
 
@@ -50,7 +50,7 @@ RLSの所有者コンテキストはリクエスト内トランザクション�
 
 WebはVercel。root directoryを apps/web、installはリポジトリルートで `pnpm install --frozen-lockfile`、buildは `pnpm --filter ./apps/web run build`。MapLibre 6のESM workerはpostinstallでpublicへコピーします。APIをNextに統合しないでください。
 
-APIはCloudflare Workers。staging/production別のWrangler設定に、Hyperdrive、R2、originとAuth0設定を明記し、`wrangler types` で型を再生成します。秘密値は `wrangler secret put` で投入。`pnpm run api:build` はdry runです。
+APIはCloudflare Workers。staging/production別の `cloudflare.config.ts` に、Hyperdrive、R2、originとAuth0設定を明記し、`pnpm --filter ./apps/api run cf-typegen`（`cf workers types`）で型を再生成します。秘密値は `cf workers secrets update` で投入。ビルドは cf が `@cloudflare/vite-plugin` 経由で行い、`pnpm run api:build` は `cf deploy --dry-run` です。
 
 本番デプロイや外部リソース作成はこのリポジトリの実装時点では実行していません。
 

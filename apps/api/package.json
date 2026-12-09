@@ -3,18 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "build": "wrangler deploy --dry-run"
+    "dev": "cf dev",
+    "build": "cf deploy --dry-run",
+    "cf-typegen": "cf workers types"
   },
   "dependencies": {
     "aws4fetch": "^1.0.20",
-    "hono": "latest",
-    "jose": "latest",
-    "postgres": "^3.4.9",
-    "zod": "^4.5.4"
+    "hono": "^5.0.0",
+    "jose": "^6.3.1",
+    "postgres": "^4.2.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "latest",
-    "wrangler": "latest"
+    "@cloudflare/vite-plugin": "^2.0.0-rc.10",
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "cf": "^1.0.0-rc.9",
+    "vite": "^8.4.2"
   }
 }
